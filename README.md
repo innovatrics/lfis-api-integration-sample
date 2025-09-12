@@ -10,6 +10,13 @@ It shows how to:
 
 ---
 
+## How It Works
+
+- Middleware (`lfisAuth`) fetches and caches access tokens.
+- The token is attached to every LFIS request.
+- If LFIS responds with **401**, the middleware refreshes the token and retries once.
+- Routes use `res.locals.lfisRequest(...)` to call LFIS endpoints.
+
 ## Prerequisites
 
 - **Node.js** v18+
@@ -71,21 +78,49 @@ By default, the app listens on **http://localhost:3000**.
 
 ### Identification
 - `POST /identify` → perform a **1:N search** in watchlists
-
-Example body:
+- Example body:
 
 ```json
 {
   "image": { "data": "<BASE64_IMAGE>" },
-  "watchlistIds": ["watchlist-id-1"]
+  "watchlistIds": ["watchlist-id-1"],
+  "threshold": 40,
+  "maxResultCount": 1,
+  "faceDetectorConfig": {
+    "minFaceSize": 35,
+    "maxFaceSize": 600,
+    "maxFaces": 20,
+    "confidenceThreshold": 450
+  },
+  "faceDetectorResourceId": "cpu",
+  "templateGeneratorResourceId": "cpu",
+  "faceMaskConfidenceRequest": {
+    "faceMaskThreshold": 3000
+  },
+  "faceFeaturesConfig": {
+    "age": true,
+    "gender": true,
+    "faceMask": true,
+    "noseTip": true,
+    "yawAngle": true,
+    "pitchAngle": true,
+    "rollAngle": true,
+    "sharpness": true,
+    "brightness": true,
+    "tintedGlasses": true,
+    "heavyFrame": true,
+    "glassStatus": true
+  },
+  "spoofDetectorResourceIds": [
+    "none"
+  ],
+  "spoofCheckConfig": {
+    "distantLivenessScoreThreshold": 90,
+    "nearbyLivenessScoreThreshold": 90,
+    "distantLivenessConditions": "default",
+    "nearbyLivenessConditions": "default",
+    "keepEvaluatingConditionsAfterFirstFail": false
+  },
+  "faceValidationMode": "none"
 }
 ```
-
----
-
-## How It Works
-
-- Middleware (`lfisAuth`) fetches and caches access tokens.
-- The token is attached to every LFIS request.
-- If LFIS responds with **401**, the middleware refreshes the token and retries once.
-- Routes use `res.locals.lfisRequest(...)` to call LFIS endpoints.
