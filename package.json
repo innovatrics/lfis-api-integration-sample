@@ -1,28 +1,33 @@
 {
-  "name": "lfis-integration-sample",
-  "version": "1.0.0",
-  "description": "",
-  "main": "dist/index.js",
-  "type": "module",
-  "scripts": {
-    "dev": "tsx watch src/index.ts",
-    "build": "tsc",
-    "start": "node dist/index.js"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "packageManager": "pnpm@10.15.0",
-  "dependencies": {
-    "dotenv": "^17.2.2",
-    "express": "^5.1.0",
-    "zod": "^4.1.7"
-  },
-  "devDependencies": {
-    "@types/express": "^5.0.3",
-    "@types/node": "^24.3.1",
-    "ts-node": "^10.9.2",
-    "tsx": "^4.20.5",
-    "typescript": "^5.9.2"
-  }
+	"name": "lfis-integration-sample",
+	"version": "1.0.0",
+	"description": "",
+	"main": "dist/index.js",
+	"type": "module",
+	"scripts": {
+		"dev": "tsx watch src/index.ts",
+		"build": "tsc",
+		"start": "node dist/index.js",
+		"codegen": "npx swagger-typescript-api generate --path https://api.eu-central-1.smartfacecloud.com/swagger/v1/swagger.json -n \"lfis-api.ts\" -o \"./src/lib/generated\" --api-class-name=\"LfisApi\" --http-client=\"axios\" --clean-output"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"packageManager": "pnpm@10.15.0",
+	"dependencies": {
+		"axios": "^1.12.0",
+		"dotenv": "^17.2.2",
+		"express": "^5.1.0",
+		"multer": "^2.0.2",
+		"zod": "^4.1.7"
+	},
+	"devDependencies": {
+		"@types/express": "^5.0.3",
+		"@types/multer": "^2.0.0",
+		"@types/node": "^24.3.1",
+		"swagger-typescript-api": "^13.2.9",
+		"ts-node": "^10.9.2",
+		"tsx": "^4.20.5",
+		"typescript": "^5.9.2"
+	}
 }

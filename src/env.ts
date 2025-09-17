@@ -1,18 +1,19 @@
-import z from "zod";
 import dotenv from "dotenv";
+import z from "zod";
 
 dotenv.config();
 
 export const envSchema = z.object({
-	LFIS_API_URL: z.string().describe("LFIS API URL"),
-	LFIS_CLIENT_ID: z.string().describe("LFIS client ID"),
-	LFIS_CLIENT_SECRET: z.string().describe("LFIS client secret"),
-	LFIS_AUDIENCE: z.string().describe("LFIS audience"),
+	LFIS_API_URL: z.url("LFIS_URL must be a valid URL"),
+	LFIS_AUDIENCE: z.url("LFIS_AUDIENCE must be a valid URL"),
+	LFIS_TOKEN_URL: z.url("LFIS_TOKEN_URL must be a valid URL"),
+	LFIS_CLIENT_ID: z.string().nonempty("LFIS_CLIENT_ID must be set"),
+	LFIS_CLIENT_SECRET: z.string().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;
 
-export const env = (() => {
+export const ENV: Env = (() => {
 	try {
 		return envSchema.parse(process.env);
 	} catch (error) {
