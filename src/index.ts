@@ -1,15 +1,9 @@
-import express, { type Request, type Response } from "express";
+import express from "express";
 import { lfisClient } from "./lib/lfis-client";
 
 const app = express();
 
-app.use(express.json({ limit: "20mb" }));
 const port = process.env.PORT || 3000;
-
-app.get("/", (_: Request, res: Response) => {
-	res.type("application/json");
-	res.send({ message: "Hello World!" });
-});
 
 // Healthcheck & upstream version
 app.get("/health", async (_, res) => {
